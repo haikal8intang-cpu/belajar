@@ -1,0 +1,73 @@
+data_mahasiswa =[] #array 
+def tambahkanDataPeminjam(): #def itu fungsi 
+    nim = input("masukan nim = ") 
+    namaMahasiswa = input("masukan nama mahasiswa = ")
+    namaSarana = input("masukan nama sarana = ")
+    lamaPeminjaman = input ("masukan lama peminjaman = ")
+    data ={
+        "nim":nim, #1,2,3,4 contoh dictionary 
+        "namaMahasiswa":namaMahasiswa,
+        "namaSarana": namaSarana,
+        "lamaPeminjaman":lamaPeminjaman,
+    }
+    data_mahasiswa.append(data)
+    print("data berhasil ditambahkan")
+
+def tampailkanDataPeminjam():
+    if len(data_mahasiswa) == 0:
+        print("data tidak ada")
+
+    else:
+        for data in data_mahasiswa:
+            print(f"nim = {data['nim']}")
+            print(f"nama mahasiswa = {data ['namaMahasiswa']}")
+            print(f"nama sarana = {data ['namaSarana']}")
+            print(f"lama peminjaman = {data ['lamaPeminjaman']}")
+
+def cariDataPeminjam():
+    cari = input("masukan nim = ")
+    for data in data_mahasiswa :
+        if data['nim']== cari :
+            print(f"nim = {data ['nim']}")
+            print(f"nama mahasiswa = {data ['namaMahasiswa']}")
+            print(f"nama sarana = {data ['namaSarana']}")
+            print(f"lama peminjaman = {data ['lamaPeminjaman']}")
+
+        else:
+            print("data tidak ada")
+
+def hapusDataPeminjam():
+    hapus = input ("masukan nim = ")
+    for data in data_mahasiswa :
+        if data ['nim']== hapus :
+            data_mahasiswa.remove(data)
+            print("data berhasil di hapus")
+        
+        else :
+            print("data tidak di temukan")
+
+while True :
+    print("==== MENU ====")
+    print("1.tambah data peminjam")
+    print("2.tampilkan data peminjam")
+    print("3.cari data peminjam")
+    print("4.hapus data peminjam")
+    print("5.keluar")
+
+    pilih = input ("pilih 1 - 5 = ")
+
+    if pilih == "1" :
+        tambahkanDataPeminjam()
+    elif pilih == "2" :
+        tampailkanDataPeminjam()
+    elif pilih == "3" :
+        cariDataPeminjam()
+    elif pilih == "4" :
+        hapusDataPeminjam()
+    elif pilih == "5" :
+        print("sekian terimakasih")
+        break
+    else :
+        print("silahkan coba lagi")
+
+
